@@ -174,7 +174,8 @@ function sheets(st, u, method, body) {
     if (method === "PUT") return write(st, range, body.values), {};
     const single = raw[3] && raw[5] !== undefined && raw[4] === "";
     const v = single ? sh.values.slice(row, row + 1) : sh.values;
-    return { values: v.length ? v : undefined };
+    // Like the real API with FORMATTED_VALUE (src/lib/sheets.ts), every cell comes back as text.
+    return { values: v.length ? v.map((r) => Array.from(r, (c) => String(c ?? ""))) : undefined };
   }
   throw new Error(`unhandled sheets call ${method} ${p}`);
 }
