@@ -1,0 +1,172 @@
+{
+ "id": "744000159714040",
+ "name": "Sr. Project Delivery Manager",
+ "uuid": "cd1ccfd1-d487-4690-bb13-a994167881a2",
+ "jobId": "4be4d46a-3337-495d-a407-50b28f025616",
+ "jobAdId": "86af345c-049a-4ed4-9144-c062a5dd7132",
+ "defaultJobAd": true,
+ "refNumber": "REF10790V",
+ "company": {
+  "name": "IFS",
+  "identifier": "IFS1"
+ },
+ "location": {
+  "city": "Reston",
+  "region": "Virginia",
+  "country": "us",
+  "remote": false,
+  "hybrid": false,
+  "fullLocation": "Reston, Virginia, United States"
+ },
+ "customField": [
+  {
+   "fieldId": "5fec299521dedc60e1fe0b10",
+   "fieldLabel": "Default Job Ad Type",
+   "valueId": "d3e9b028-c4d5-4dfd-83b0-3d416affbf8b",
+   "valueLabel": "Private"
+  },
+  {
+   "fieldId": "5e67c8ea20b84c432fea755f",
+   "fieldLabel": "IFS Region",
+   "valueId": "8030d669-9a85-4faf-b479-f67120b2f0ae",
+   "valueLabel": "Americas & LatAm"
+  },
+  {
+   "fieldId": "5e67cfbb336cbf68dd5d575d",
+   "fieldLabel": "Reporting Person's Title",
+   "valueLabel": "Director of Solution Delivery"
+  },
+  {
+   "fieldId": "5e67cd38f735ac2800068f1d",
+   "fieldLabel": "Reporting Person's Name",
+   "valueLabel": "Example Manager"
+  },
+  {
+   "fieldId": "5e67c9bf336cbf68dd5d5755",
+   "fieldLabel": "Cost Center",
+   "valueId": "b2e09cf9-bfd9-47d2-afc1-e0a9eddb980b",
+   "valueLabel": "4105 - Consulting - Local - Softeon"
+  },
+  {
+   "fieldId": "5e67cb9ff735ac2800068f1a",
+   "fieldLabel": "Job Type",
+   "valueId": "cfd12cd9-c8d9-4846-98ae-48f888821fdb",
+   "valueLabel": "Full-time"
+  },
+  {
+   "fieldId": "5e1864a69ac9c52e787ed9a5",
+   "fieldLabel": "Brands",
+   "valueId": "default",
+   "valueLabel": "IFS"
+  },
+  {
+   "fieldId": "5e67c87120b84c432fea755e",
+   "fieldLabel": "IFS Market Unit",
+   "valueId": "737095db-36f4-41c7-831c-8c74d61fe0c6",
+   "valueLabel": "US & Canada"
+  },
+  {
+   "fieldId": "5e1864a69ac9c52e787ed9a6",
+   "fieldLabel": "Department",
+   "valueId": "1535192",
+   "valueLabel": "Consulting"
+  },
+  {
+   "fieldId": "620345952793986b957ed82e",
+   "fieldLabel": "M&A/External Company",
+   "valueId": "f1581d53-362f-4d0d-9c6c-5c920e08ee12",
+   "valueLabel": "Softeon"
+  },
+  {
+   "fieldId": "6a1d397099e716687de3f310",
+   "fieldLabel": "Employment Type",
+   "valueId": "20c399f5-bb8e-42bf-bf7c-f665a530c685",
+   "valueLabel": "IFS - Permanent Employee"
+  },
+  {
+   "fieldId": "COUNTRY",
+   "fieldLabel": "Country/Region",
+   "valueId": "us",
+   "valueLabel": "United States"
+  },
+  {
+   "fieldId": "5e67c92f336cbf68dd5d5754",
+   "fieldLabel": "IFS Company",
+   "valueId": "US10",
+   "valueLabel": "US10 - IFS North America Inc"
+  },
+  {
+   "fieldId": "5ffd8b148565d83fc08f0f0e",
+   "fieldLabel": "Cost Center Range",
+   "valueId": "b5204550-a5f0-4f43-ab43-87a4e3243c74",
+   "valueLabel": "Consulting - Local - Softeon"
+  },
+  {
+   "fieldId": "609bb02fe329662bb05fc944",
+   "fieldLabel": "Additional Pay Type",
+   "valueId": "12ceb364-11eb-4d3a-85a8-78bb19dec1cd",
+   "valueLabel": "NOP - Plan Pending (No Plan - Pending Assignment of Plan Type)"
+  }
+ ],
+ "releasedDate": "2026-11-04T19:37:13.620Z",
+ "creator": {
+  "name": "",
+  "avatarUrl": ""
+ },
+ "postingUrl": "https://jobs.smartrecruiters.com/IFS1/744000159714040-sr-project-delivery-manager",
+ "applyUrl": "https://jobs.smartrecruiters.com/IFS1/744000159714040-sr-project-delivery-manager?oga=true",
+ "referralUrl": "https://jobs.smartrecruiters.com/external-referrals/company/IFS1/publication/cd1ccfd1-d487-4690-bb13-a994167881a2?dcr_ci=IFS1",
+ "jobAd": {
+  "sections": {
+   "companyDescription": {
+    "title": "Company Description",
+    "text": "<p>IFS is a billion-dollar revenue company with 7000+ employees on all continents. Our leading AI technology is the backbone of our award-winning enterprise software solutions, enabling our customers to be their best when it really matters–at the Moment of Service™. Our commitment to internal AI adoption has allowed us to stay at the forefront of technological advancements, ensuring our colleagues can unlock their creativity and productivity, and our solutions are always cutting-edge.</p><p>At IFS, we’re flexible, we’re innovative, and we’re focused not only on how we can engage with our customers but on how we can make a real change and have a worldwide impact. We help solve some of society’s greatest challenges, fostering a better future through our agility, collaboration, and trust.</p>"
+   },
+   "jobDescription": {
+    "title": "Job Description",
+    "text": "<p><strong>About Softeon</strong></p><p>Softeon is a global provider of innovative supply chain solutions. Our broad suite of fulfillment solutions provided on a single, integrated services-based technology platform with three core pillars: Warehouse Management System (WMS), Warehouse Execution System (WES) and Distributed Order Management (DOM) system. Our customer base ranges from Fortune 50 companies to medium-sized businesses in industries including third party logistics (3PL), pharmaceutical and life sciences and manufacturing.</p><p>"
+   },
+   "qualifications": {
+    "title": "Qualifications",
+    "text": ""
+   },
+   "additionalInformation": {
+    "title": "Additional Information",
+    "text": "<p><strong>What We’re Offering</strong></p><ul><li>Salary Range:&#xa0;$158,000 to $200,000 annually + bonus</li><li>Flexible paid time off, including sick and holiday</li><li>&#xa0;Medical, dental, &amp; vision insurance</li><li>&#xa0;401K with Company contribution</li><li>&#xa0;Flexible spending accounts</li><li>&#xa0;Life insurance and disability benefits</li><li>&#xa0;Tuition assistance</li><li>&#xa0;Community involvement and volunteering events</li></ul><p>M/F/Disabled/Vet VEVRAA Federal Contractor.&#xa0; We are a Drug-Free Workplace. Interested candidates should apply at: <a href=\"http://www.ifs.com/about/careers-at-ifs\" rel=\"noopener noreferrer\">www.ifs.com/about/careers-at-ifs</a></p><p>"
+   }
+  }
+ },
+ "compensation": {
+  "min": 158000,
+  "max": 200000,
+  "currency": "USD",
+  "period": "YEARLY"
+ },
+ "active": true,
+ "visibility": "PUBLIC",
+ "industry": {
+  "id": "it_and_services",
+  "label": "Information Technology And Services"
+ },
+ "function": {
+  "id": "human_resources",
+  "label": "Human Resources"
+ },
+ "department": {
+  "id": 1535192,
+  "label": "Consulting"
+ },
+ "experienceLevel": {
+  "id": "mid_senior_level",
+  "label": "Mid-Senior Level"
+ },
+ "typeOfEmployment": {
+  "id": "permanent",
+  "label": "Full-time"
+ },
+ "language": {
+  "code": "en",
+  "label": "English",
+  "labelNative": "English (US)"
+ }
+}

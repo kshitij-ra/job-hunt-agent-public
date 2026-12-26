@@ -1,0 +1,149 @@
+[
+ {
+  "id": "d11b097ae615",
+  "friendly_id": "d11b097ae615-ai-solution-architect",
+  "name": "AI Solution Architect",
+  "url": "https://uvation.breezy.hr/p/d11b097ae615-ai-solution-architect",
+  "published_date": "2026-09-18T05:40:32.289Z",
+  "type": {
+   "id": "fullTime",
+   "name": "Full-Time"
+  },
+  "location": {
+   "country": {
+    "name": "India",
+    "id": "IN"
+   },
+   "primary": true,
+   "is_remote": true,
+   "remote_details": {
+    "value": "remote",
+    "label": "Fully remote, no location restrictions"
+   },
+   "name": "India",
+   "id": "64d5aa5a03aa"
+  },
+  "department": "Infrastructure",
+  "salary": "",
+  "company": {
+   "name": "Uvation",
+   "logo_url": null,
+   "friendly_id": "uvation",
+   "isMultipleLocationsEnabled": true
+  },
+  "locations": [
+   {
+    "country": {
+     "name": "India",
+     "id": "IN"
+    },
+    "primary": true,
+    "is_remote": true,
+    "remote_details": {
+     "value": "remote",
+     "label": "Fully remote, no location restrictions"
+    },
+    "name": "India",
+    "id": "64d5aa5a03aa"
+   }
+  ]
+ },
+ {
+  "id": "83ca147710ed",
+  "friendly_id": "83ca147710ed-ai-ml-engineer",
+  "name": "AI/ML Engineer",
+  "url": "https://uvation.breezy.hr/p/83ca147710ed-ai-ml-engineer",
+  "published_date": "2026-08-19T05:22:08.575Z",
+  "type": {
+   "id": "contract",
+   "name": "Contract"
+  },
+  "location": {
+   "country": {
+    "name": "India",
+    "id": "IN"
+   },
+   "primary": true,
+   "is_remote": true,
+   "remote_details": {
+    "value": "remote",
+    "label": "Fully remote, no location restrictions"
+   },
+   "name": "India",
+   "id": "4a8d0364f0e8"
+  },
+  "department": "IT Services",
+  "salary": "",
+  "company": {
+   "name": "Uvation",
+   "logo_url": null,
+   "friendly_id": "uvation",
+   "isMultipleLocationsEnabled": true
+  },
+  "locations": [
+   {
+    "country": {
+     "name": "India",
+     "id": "IN"
+    },
+    "primary": true,
+    "is_remote": true,
+    "remote_details": {
+     "value": "remote",
+     "label": "Fully remote, no location restrictions"
+    },
+    "name": "India",
+    "id": "4a8d0364f0e8"
+   }
+  ]
+ },
+ {
+  "id": "71693d0ce73f",
+  "friendly_id": "71693d0ce73f-ai-ml-engineer",
+  "name": "AI/ML Engineer",
+  "url": "https://uvation.breezy.hr/p/71693d0ce73f-ai-ml-engineer",
+  "published_date": "2026-08-19T05:22:09.945Z",
+  "type": {
+   "id": "contract",
+   "name": "Contract"
+  },
+  "location": {
+   "country": {
+    "name": "Romania",
+    "id": "RO"
+   },
+   "primary": true,
+   "is_remote": true,
+   "remote_details": {
+    "value": "remote",
+    "label": "Fully remote, no location restrictions"
+   },
+   "name": "Romania",
+   "id": "4a77f9f73d49"
+  },
+  "department": "IT Services",
+  "salary": "",
+  "company": {
+   "name": "Uvation",
+   "logo_url": null,
+   "friendly_id": "uvation",
+   "isMultipleLocationsEnabled": true
+  },
+  "locations": [
+   {
+    "country": {
+     "name": "Romania",
+     "id": "RO"
+    },
+    "primary": true,
+    "is_remote": true,
+    "remote_details": {
+     "value": "remote",
+     "label": "Fully remote, no location restrictions"
+    },
+    "name": "Romania",
+    "id": "4a77f9f73d49"
+   }
+  ]
+ }
+]

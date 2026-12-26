@@ -1,0 +1,114 @@
+# The daily run: discover -> liveness -> score -> skills tab -> materials ->
+# learning plans, then refresh the Drive "Instructions" docs Gemini reads.
+name: daily
+on:
+  # The schedule is off in this public repository: Actions logs of a public repo are
+  # public, and a filled-in profile/ is personal data. Run your own copy in a
+  # PRIVATE repo and uncomment the block below there.
+  #
+  # GitHub delays scheduled runs under load, sometimes by hours, and can drop them.
+  # So there are three slots at off-peak minutes; the `check` job below lets only
+  # the first one that finds no successful run today (IST) do the work.
+  # schedule:
+  #   - cron: "10 2 * * *"   # 07:40 IST
+  #   - cron: "43 4 * * *"   # 10:13 IST, backup
+  #   - cron: "17 7 * * *"   # 12:47 IST, backup
+  workflow_dispatch:
+    inputs:
+      args:
+        description: "Extra flags for npm run daily, e.g. --no-materials or --limit 10"
+        required: false
+        type: string
+        default: ""
+permissions:
+  contents: read
+concurrency:
+  group: pipeline   # shared with on-demand.yml: never two writers on the sheet
+  cancel-in-progress: false
+jobs:
+  # Scheduled runs only: skip when a daily run already succeeded today (IST).
+  # Manual runs always go ahead. Costs a few seconds, with no checkout or setup.
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    outputs:
+      run: ${{ steps.decide.outputs.run }}
+    steps:
+      - id: decide
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" != "schedule" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          today=$(TZ=Asia/Kolkata date +%F)
+          # A skipped run also ends "success", but it only skips after a real one did.
+          done=$(gh run list -R "${{ github.repository }}" --workflow daily.yml --status success \
+            --limit 20 --json databaseId,createdAt \
+            --jq "[.[] | select(.databaseId != ${{ github.run_id }}) | select((.createdAt | fromdateiso8601 + 19800 | strftime(\"%Y-%m-%d\")) == \"$today\")] | length")
+          echo "successful daily runs today (IST $today): $done"
+          if [ "${done:-0}" -gt 0 ]; then echo "run=false" >> "$GITHUB_OUTPUT"; else echo "run=true" >> "$GITHUB_OUTPUT"; fi
+  run:
+    needs: check
+    if: needs.check.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90   # ~100 scoring calls at ~17 s each (~30 min), plus discovery, materials, govt
+    env:
+      LLM_PROVIDER: ${{ vars.LLM_PROVIDER || 'claude-code' }}
+      # claude-code: your subscription; the token comes from `claude setup-token`.
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      CLAUDE_CODE_MODEL: ${{ vars.CLAUDE_CODE_MODEL }}
+      CLAUDE_CODE_EFFORT: ${{ vars.CLAUDE_CODE_EFFORT }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_MODELS: ${{ vars.GEMINI_MODELS }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
+      ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+      ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
+      JOOBLE_API_KEY: ${{ secrets.JOOBLE_API_KEY }}
+      INDIANAPI_KEY: ${{ secrets.INDIANAPI_KEY }}
+      GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
+      GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+      GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
+      GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
+      GOOGLE_OAUTH_REFRESH_TOKEN: ${{ secrets.GOOGLE_OAUTH_REFRESH_TOKEN }}
+      GOOGLE_DRIVE_FOLDER_ID: ${{ vars.GOOGLE_DRIVE_FOLDER_ID }}
+      LLM_MIN_INTERVAL_MS: ${{ vars.LLM_MIN_INTERVAL_MS }}
+      FOUND_BY: pipeline
+      # The jobspy_* sources run scripts/jobspy_run.py with this Python.
+      JOBSPY_PYTHON: ${{ github.workspace }}/.cache/jobspy-venv/bin/python
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: scripts/requirements-jobspy.txt
+      - name: Install JobSpy into a venv
+        # If this fails the run goes on: the jobspy_* sources skip themselves with a note.
+        continue-on-error: true
+        run: |
+          python -m venv .cache/jobspy-venv
+          .cache/jobspy-venv/bin/pip install -q -r scripts/requirements-jobspy.txt
+      - name: Install Claude Code
+        if: env.LLM_PROVIDER == 'claude-code'
+        run: npm install -g @anthropic-ai/claude-code
+      - name: Sheet headers
+        # Idempotent: adds any new columns (e.g. runs.source_calls) and dropdown
+        # values before the run writes them. Never touches existing data.
+        run: npm run sheet:setup
+      - name: Daily run
+        env:
+          ARGS: ${{ inputs.args }}
+        # ARGS is split on spaces on purpose (it's a list of flags); it comes
+        # only from you via the Actions tab, never from job data.
+        run: npm run daily -- $ARGS
+      - name: Refresh Drive instructions
+        if: success() || failure()
+        run: npm run docs:sync

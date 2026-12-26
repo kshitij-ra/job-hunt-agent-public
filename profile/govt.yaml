@@ -1,0 +1,59 @@
+# ---------------------------------------------------------------------------
+# SAMPLE DATA — fictional. Replace with your real details.
+#
+# Extra facts that government job notices check: age on a cut-off date,
+# reservation category, domicile, school marks, qualifying exams. Used ONLY
+# for eligibility checks and to pre-fill application forms. Copy every value
+# exactly as it appears on your certificates.
+#
+# This file is personal data. Keep the repository private.
+# ---------------------------------------------------------------------------
+
+date_of_birth: 2003-04-15        # YYYY-MM-DD, as on your Class 10 certificate
+gender: male                     # male | female | transgender
+category: GEN                    # GEN | EWS | OBC-NCL | SC | ST
+pwbd: false                      # person with benchmark disability (40%+)
+ex_serviceman: false
+domicile_state: Maharashtra
+nationality: Indian
+languages: [English, Hindi, Marathi]   # languages you can read, write and speak
+
+schooling:
+  class_10: { board: CBSE, year: 2019, percentage: 92.4 }
+  class_12: { board: CBSE, year: 2021, percentage: 88.6, stream: PCM }
+
+graduation:
+  degree: B.Tech                                   # exactly as on the degree certificate
+  discipline: Computer Science and Engineering
+  institution: Example Institute of Technology
+  university: Example State Technological University
+  year: 2025
+  cgpa: 8.6
+  # Only if your university publishes an official CGPA-to-percentage
+  # conversion; otherwise leave blank and percentage cut-offs show as "maybe".
+  percentage: 81.0
+
+# Qualifying exam scores (GATE, NET, ...). PSU and research jobs often require them.
+exams:
+  - { name: GATE, year: 2025, paper: CS, score: 612, all_india_rank: 4520 }
+
+# Used only to pre-fill application forms (never for eligibility).
+form_details:
+  father_name: Suresh Kulkarni
+  mother_name: Meena Kulkarni
+  marital_status: unmarried
+  address: "Flat 12, Example Housing Society, Kothrud, Pune, Maharashtra 411038"
+  mobile: "+91 98765 43210"
+  email: aarav.kulkarni@example.com
+
+# Scans in Drive "Job Hunt/Documents/" (file names). Application kits list
+# which ones a notice needs; Claude in Chrome uploads them from there.
+documents:
+  photo: photo.jpg
+  signature: signature.jpg
+  class_10_certificate: class10.pdf
+  class_12_certificate: class12.pdf
+  degree_certificate: degree.pdf
+  marksheets: marksheets.pdf
+  gate_scorecard: gate-2025-scorecard.pdf
+  id_proof: id-proof.pdf

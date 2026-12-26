@@ -1,0 +1,32 @@
+| Source | Role | Company | Location | Exp Level | CTC / Estimate | Link |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Ashby ATS** | Software Engineer (India) | Northwind | Bengaluru, India | 1–3 yrs | **₹15.0 – ₹20.0 LPA** *(Estimated via HireDoor)* | [Apply on Ashby](https://jobs.ashbyhq.com/Northwind/aaaaaaaa-1111-4111-8111-111111111111) |
+| **Workable ATS** | Software Engineer I - Backend | Bluebird Studios | India (Hybrid) | ~2 yrs | **₹6.0 – ₹11.0 LPA** *(Estimated)* | [Apply on Workable](https://apply.workable.com/bluebird-intl1/j/A1B2C3D4E5) |
+| **SmartRecruiters / ATS** | Associate Software Engineer | Contoso | Hyderabad, India | 0–2 yrs | **₹10.0 – ₹14.0 LPA** *(Estimated)* | [View Listing](https://www.nexisgrow.com/tech-job/contoso-assoc-software-engineer-hyderabad-00001) |
+| **Greenhouse ATS** | Software Engineer Intern / New Grad | orbit42 | Bengaluru, India | 0–1 yr | **₹12.0 – ₹18.0 LPA** *(Estimated full-time conversion)* | [Apply on Greenhouse](http://job-boards.greenhouse.io/orbit42/jobs/1000001) |
+| **Greenhouse ATS** | Technical Support Engineer | Codeloft | Pune (Hybrid) | 0–2 yrs | **₹8.0 – ₹13.0 LPA** *(Estimated)* | [Apply on Greenhouse](https://boards.greenhouse.io/codeloft/jobs/1000002) |
+| **Lever ATS** | Backend Software Engineer - App Dev | Tailspin | Remote / Global | 0–2 yrs | **₹25.0 – ₹45.0 LPA** *(Estimated global band)* | [Apply on Lever](https://jobs.lever.co/tailspin/bbbbbbbb-2222-4222-8222-222222222222/apply) |
+| **Instahyre** | SDE - 1 (Full-Stack) | Instahyre | Noida, India | 0–2 yrs | **₹12.0 – ₹18.0 LPA** *(Estimated)* | [Apply on Instahyre](https://www.instahyre.com/entry-level-sde-1-jobs-in-noida/) |
+| **Instahyre** | Data Engineer - 1 | Lumen Labs | Noida, India | 0–2 yrs | **₹10.0 – ₹16.0 LPA** *(Estimated)* | [Apply on Instahyre](https://www.instahyre.com/entry-level-sde-1-jobs-in-noida/) |
+| **Instahyre** | Software Engineer - Backend | Carewell | Mumbai | 0–2 yrs | **₹8.0 – ₹13.5 LPA** *(Estimated)* | [Apply on Instahyre](https://www.instahyre.com/entry-level-sde-1-jobs-in-noida/) |
+| **Cutshort** | Remote Python Engineer | Wingtip | Remote (India) | ~2 yrs | **₹7.0 – ₹35.0 LPA** *(Listed wide band)* | [Apply on Cutshort](https://cutshort.io/jobs/remote-python-jobs) |
+| **Foundit** | Python Developer (Fresher) | Foundit Verified Drive | Hyderabad, India | 0–2 yrs | **₹4.5 – ₹8.0 LPA** *(Estimated)* | [View Details](https://www.ansly.in/jobs/cccccccc-3333-4333-8333-333333333333) |
+| **Naukri** | Python Developer | Litware | Bengaluru / Hybrid | 1–3 yrs | **₹6.5 – ₹12.0 LPA** *(Estimated)* | [Apply on Naukri](https://www.naukri.com/junior-python-developer-jobs) |
+| **Naukri** | Junior Python Developer | Adatum Software | Hyderabad, India | 0–2 yrs | **₹4.0 – ₹7.5 LPA** *(Estimated)* | [Apply on Naukri](https://www.naukri.com/junior-python-developer-jobs) |
+| **Naukri** | Junior Java Developer | Proseware | Chennai, India | 0–2 yrs | **₹3.5 – ₹6.0 LPA** *(Estimated)* | [Apply on Naukri](https://www.naukri.com/junior-python-developer-jobs) |
+| **YC Work at a Startup** | Full Stack Software Engineer Intern / Jr | Relay.ai (YC S20) | Remote | 0–1 yr | **₹5.0 – ₹20.0 LPA** *(Listed $500–$2K/mo)* | [Apply on YC](https://www.workatastartup.com/jobs/12345) |
+| **Weekday / Startup Portal** | Full-Stack Developer | Fernleaf | Remote (India) | 0–1 yr | **₹12.0 – ₹18.0 LPA** *(Listed)* | [Apply on Weekday](https://www.weekday.works/jobs/remote-it-fresher-jobs) |
+| **Weekday / Startup Portal** | Founding Engineer | Weekday Partner Startup | Remote (India) | 0–3 yrs | **₹20.0 – ₹40.0 LPA** *(Listed)* | [Apply on Weekday](https://www.weekday.works/jobs/remote-it-fresher-jobs) |
+| **Weekday / Startup Portal** | Associate Software Engineer (Go) | Trey Networks | Bengaluru (Hybrid) | 1–2 yrs | **₹14.0 – ₹20.0 LPA** *(Estimated)* | [Apply on Weekday](https://www.weekday.works/jobs/remote-it-fresher-jobs) |
+| **Weekday / Startup Portal** | Early-Career Software Engineer | Woodgrove | Pune (Hybrid) | 1–3 yrs | **₹18.0 – ₹25.0 LPA** *(Listed)* | [Apply on Weekday](https://www.weekday.works/jobs/remote-it-fresher-jobs) |
+| **Weekday / Startup Portal** | Junior DevOps Engineer | Alpine Ops | Chennai, India | 1–3 yrs | **₹5.0 – ₹9.0 LPA** *(Estimated)* | [Apply on Weekday](https://www.weekday.works/jobs/remote-it-fresher-jobs) |
+| **Jobicy / Remote Board** | Backend Golang Developer (Jr) | Margie Systems | Bengaluru, India | 0–2 yrs | **₹12.0 – ₹16.0 LPA** *(Listed)* | [View Listing](https://jobfound.org/job/northwind-is-hiring-for-software-engineer) |
+| **Jobicy / Remote Board** | Fullstack Developer - React | Lakeside Technologies | Delhi, India | 0–1 yr | **₹8.0 – ₹14.0 LPA** *(Listed)* | [View Listing](https://jobfound.org/job/northwind-is-hiring-for-software-engineer) |
+| **Jobicy / Remote Board** | Machine Learning Engineer | Coho Energy | Mumbai | 0–1 yr | **₹12.0 – ₹16.0 LPA** *(Listed)* | [View Listing](https://jobfound.org/job/northwind-is-hiring-for-software-engineer) |
+| **Himalayas API** | Software Engineer (Contract) | Vanarsdel | Remote | 1+ yrs | **$50/hr** *(Listed contract rate)* | [Apply on Himalayas](https://himalayas.app/jobs/software-engineer) |
+| **Remote Board / Aggregator** | Junior JavaScript Developer (Remote) | Southridge | Remote (India) | 1–2 yrs | **₹12.0 – ₹20.0 LPA** *(Estimated USD equivalent)* | [View on Indeed](https://in.indeed.com/q-entry-level-software-engineer,-remote-jobs.html) |
+| **Remote Board / Aggregator** | Backend Developer | Fourth Coffee | Remote (India) | 0–2 yrs | **₹15.0 – ₹30.0 LPA** *(Estimated)* | [View on Indeed](https://in.indeed.com/q-entry-level-software-engineer,-remote-jobs.html) |
+| **GitHub / Off-Campus** | Software Engineer - Graduates | Fabrikam | Mumbai, India | 0–1 yr | **₹6.5 – ₹10.5 LPA** *(Estimated)* | [View on Indeed](https://in.indeed.com/q-software-engineer-fresher-jobs.html) |
+| **Adzuna / Aggregator** | Associate Software Engineer | Tidewater | Bengaluru, India | 0–2 yrs | **₹5.0 – ₹8.0 LPA** *(Listed)* | [View Listing](https://hiredoor.in/jobs/software-engineer-000001) |
+| **Jooble / Aggregator** | Software Engineer I | Automata Works | Bengaluru, India | 0–2 yrs | **₹12.0 – ₹20.0 LPA** *(Listed)* | [View Listing](https://hiredoor.in/jobs/software-engineer-000001) |
+| **Indian API / Aggregator** | Software Engineer - Trainee | Prism Systems | Remote (India) | 0–1 yr | **₹3.0 – ₹5.0 LPA** *(Listed)* | [View Listing](https://hiredoor.in/jobs/software-engineer-000001) |

@@ -1,0 +1,22 @@
+node_modules/
+.env
+.env.*
+!.env.example
+# local caches and outputs (never commit generated personal files)
+.cache/
+out/
+*.log
+# Google credentials must never be committed
+*service-account*.json
+credentials*.json
+token*.json
+.DS_Store
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# Personal source documents (real resume, exports)
+profile/source/
+
+# Vercel CLI link (vercel link)
+.vercel

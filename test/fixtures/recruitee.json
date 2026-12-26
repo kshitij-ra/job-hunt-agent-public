@@ -1,0 +1,295 @@
+{
+ "offers": [
+  {
+   "locations_question_type": "multiple_choice",
+   "experience_code": "mid_level",
+   "highlight": "<p>Own backend services, multi-tenant data models, and reliable asynchronous workflows for an AI-native product serving Fortune 500 enterprise brands.</p>",
+   "position": 551,
+   "state_code": "KA",
+   "created_at": "2026-11-03 10:41:24 UTC",
+   "options_phone": "required",
+   "postal_code": null,
+   "guid": "tcufg",
+   "employment_type_code": "fulltime_permanent",
+   "translations": {
+    "en": {
+     "description": "<p>Build and operate the backend services behind Live2.ai, including data models, APIs, and asynchronous processing. An IC4 individual contributor role reporting to the Engineering Manager, with ownership of production reliability, data integrity, and isolation.</p><p style=\"min-height: 1.7em;\"></p><p><strong>Company Details</strong><br><a rel=\"noopener\" target=\"_blank\" href=\"http://Live2.ai\">Live2.ai</a>",
+     "title": "Backend Engineer (NodeJS/TypeScript/Python) - Bengaluru",
+     "highlight": "<p>Own backend services, multi-tenant data models, and reliable asynchronous workflows for an AI-native product serving Fortune 500 enterprise brands.</p>",
+     "sharing_image": null,
+     "requirements": null,
+     "locations_question": "What is your preferred work location?",
+     "sharing_description": "Build and operate the backend services behind Live2.ai, including data models, APIs, and asynchronous processing. An IC4 individual contributor role reporting to the Engineering Manager, with ownershi",
+     "sharing_title": "Backend Engineer (NodeJS/TypeScript/Python) - Bengaluru"
+    }
+   },
+   "city": "Bengaluru",
+   "close_at": null,
+   "published_at": "2026-11-03 10:47:22 UTC",
+   "careers_url": "https://jobs.clanx.ai/o/backend-engineer-nodejstypescriptpython-bengaluru",
+   "sharing_image": null,
+   "cover_image": null,
+   "locations_question": "What is your preferred work location?",
+   "country": "India",
+   "max_hours_per_week": null,
+   "min_hours_per_week": null,
+   "title": "Backend Engineer (NodeJS/TypeScript/Python) - Bengaluru",
+   "tags": [
+    "Live2ai"
+   ],
+   "category_code": "internet",
+   "dynamic_fields": [],
+   "options_cv": "required",
+   "state_name": "Karnātaka",
+   "country_code": "IN",
+   "location_question_visible": false,
+   "options_photo": "off",
+   "options_salutation": "off",
+   "mailbox_email": "job.tcufg@clanx.recruitee.com",
+   "education_code": "bachelor_degree",
+   "requirements": null,
+   "description": "<p>Build and operate the backend services behind Live2.ai, including data models, APIs, and asynchronous processing. An IC4 individual contributor role reporting to the Engineering Manager, with ownership of production reliability, data integrity, and isolation.</p><p style=\"min-height: 1.7em;\"></p><p><strong>Company Details</strong><br><a rel=\"noopener\" target=\"_blank\" href=\"http://Live2.ai\">Live2.ai</a> is building an AI-native Social Content &amp; Campaign Intelligence OS for global consumer brands. It helps brands monitor, audit, analyse, and act on intelligence across social content, influencer campaigns, user-generated content, and commerce. The company works with Fortune 500 global enterprise brands.</p><p>Website: <a rel=\"noopener\" target=\"_blank\" href=\"https://live2.ai/\">https://live2.ai/</a></p><p style=\"min-height: 1.7em;\"></p><p><strong>Requirements</strong></p><ul><li><p>Minimum 3 years of experience building and operating production backend services.</p></li><li><p>Strong relational data modelling skills, including multi-tenant or access-scoped designs.</p></li><li><p>Solid understanding of asynchronous processing, background workers, queues, and how to handle partial failures.</p></li><li><p>Experience designing and versioning APIs for consumers whose systems cannot be changed at the same time as yours.</p></li><li><p>Experience taking responsibility for production correctness, including data integrity, access isolation, and operational issues.</p></li></ul><p>",
+   "max_hours": null,
+   "company_name": "CLANX",
+   "locations": [
+    {
+     "id": 177215,
+     "name": "Bengaluru",
+     "state": "Karnātaka",
+     "country": "India",
+     "city": "Bengaluru",
+     "translations": {
+      "en": {
+       "name": "Bengaluru",
+       "city": "Bengaluru",
+       "postal_code": null,
+       "street": null,
+       "note": null
+      }
+     },
+     "country_code": "IN",
+     "postal_code": null,
+     "state_code": "KA",
+     "street": null,
+     "note": null
+    }
+   ],
+   "remote": false,
+   "locations_question_required": true,
+   "sharing_title": "Backend Engineer (NodeJS/TypeScript/Python) - Bengaluru",
+   "sharing_description": "Build and operate the backend services behind Live2.ai, including data models, APIs, and asynchronous processing. An IC4 individual contributor role reporting to the Engineering Manager, with ownershi",
+   "options_title": "off",
+   "id": 2812540,
+   "updated_at": "2026-11-03 10:47:22 UTC",
+   "min_hours": null,
+   "options_cover_letter": "off",
+   "careers_apply_url": "https://jobs.clanx.ai/o/backend-engineer-nodejstypescriptpython-bengaluru/c/new",
+   "on_site": true,
+   "salary": {
+    "max": null,
+    "min": null,
+    "period": null,
+    "currency": null
+   },
+   "department": "Engineering",
+   "hybrid": false,
+   "status": "published",
+   "location": "Bengaluru, Karnātaka, India",
+   "slug": "backend-engineer-nodejstypescriptpython-bengaluru"
+  },
+  {
+   "locations_question_type": "multiple_choice",
+   "experience_code": "mid_level",
+   "highlight": "<p>Build production AI agents and reliable workflows for Fortune 500 brands, owning evaluation, reproducibility, cost, and performance after launch.</p><p style=\"min-height: 1.7em;\"></p><p style=\"min-height: 1.7em;\"></p>",
+   "position": 550,
+   "state_code": "KA",
+   "created_at": "2026-11-03 10:25:48 UTC",
+   "options_phone": "required",
+   "postal_code": null,
+   "guid": "dg2oe",
+   "employment_type_code": "fulltime_permanent",
+   "translations": {
+    "en": {
+     "description": "<p><strong>Overview</strong><br>Build AI agents and reliable workflows at Live2.ai. An IC4 individual contributor role covering production AI pipelines, evaluation, reproducibility, and ongoing ownership after launch.</p><p style=\"min-height: 1.7em;\"></p><p><strong>Company Details</strong><br><a rel=\"noopener\" target=\"_blank\" href=\"http://Live2.ai\">Live2.ai</a>",
+     "title": "AI Engineer - Bengaluru",
+     "highlight": "<p>Build production AI agents and reliable workflows for Fortune 500 brands, owning evaluation, reproducibility, cost, and performance after launch.</p><p style=\"min-height: 1.7em;\"></p><p style=\"min-height: 1.7em;\"></p>",
+     "sharing_image": null,
+     "requirements": null,
+     "locations_question": "What is your preferred work location?",
+     "sharing_description": "Overview Build AI agents and reliable workflows at Live2.ai. An IC4 individual contributor role covering production AI pipelines, evaluation, reproducibility, and ongoing ownership after launch. Compa",
+     "sharing_title": "AI Engineer - Bengaluru"
+    }
+   },
+   "city": "Bengaluru",
+   "close_at": null,
+   "published_at": "2026-11-03 10:31:17 UTC",
+   "careers_url": "https://jobs.clanx.ai/o/ai-engineer-bengaluru-3",
+   "sharing_image": null,
+   "cover_image": null,
+   "locations_question": "What is your preferred work location?",
+   "country": "India",
+   "max_hours_per_week": null,
+   "min_hours_per_week": null,
+   "title": "AI Engineer - Bengaluru",
+   "tags": [
+    "Live2ai"
+   ],
+   "category_code": "internet",
+   "dynamic_fields": [],
+   "options_cv": "required",
+   "state_name": "Karnātaka",
+   "country_code": "IN",
+   "location_question_visible": false,
+   "options_photo": "off",
+   "options_salutation": "off",
+   "mailbox_email": "job.dg2oe@clanx.recruitee.com",
+   "education_code": "bachelor_degree",
+   "requirements": null,
+   "description": "<p><strong>Overview</strong><br>Build AI agents and reliable workflows at Live2.ai. An IC4 individual contributor role covering production AI pipelines, evaluation, reproducibility, and ongoing ownership after launch.</p><p style=\"min-height: 1.7em;\"></p><p><strong>Company Details</strong><br><a rel=\"noopener\" target=\"_blank\" href=\"http://Live2.ai\">Live2.ai</a> is building an AI-native Social Content &amp; Campaign Intelligence OS for global consumer brands. It helps brands monitor, audit, analyse, and act on intelligence across social content, influencer campaigns, user-generated content, and commerce. The company works with Fortune 500 global enterprise brands.</p><p>Website: <a rel=\"noopener\" target=\"_blank\" href=\"https://live2.ai/\">https://live2.ai/</a></p><p style=\"min-height: 1.7em;\"></p><p><strong>Requirements</strong></p><ul><li><p>Around 3 or more years of software engineering experience, including shipping AI or LLM-backed features to production.</p></li><li><p>Experience owning those features after launch, including handling failures and production issues.</p></li><li><p>Hands-on experience building evaluation harnesses and using the results to make release decisions.</p></li><li><p>Strong general software engineering skills, with an understanding that reliable AI products require substantial systems work.</p></li><li><p>Ability to reason about and handle failures in components whose outputs can vary for the same input.</p></li></ul><p>Nice to have:</p><ul><li><p>",
+   "max_hours": null,
+   "company_name": "CLANX",
+   "locations": [
+    {
+     "id": 177215,
+     "name": "Bengaluru",
+     "state": "Karnātaka",
+     "country": "India",
+     "city": "Bengaluru",
+     "translations": {
+      "en": {
+       "name": "Bengaluru",
+       "city": "Bengaluru",
+       "postal_code": null,
+       "street": null,
+       "note": null
+      }
+     },
+     "country_code": "IN",
+     "postal_code": null,
+     "state_code": "KA",
+     "street": null,
+     "note": null
+    }
+   ],
+   "remote": false,
+   "locations_question_required": true,
+   "sharing_title": "AI Engineer - Bengaluru",
+   "sharing_description": "Overview Build AI agents and reliable workflows at Live2.ai. An IC4 individual contributor role covering production AI pipelines, evaluation, reproducibility, and ongoing ownership after launch. Compa",
+   "options_title": "off",
+   "id": 2812384,
+   "updated_at": "2026-11-03 10:31:17 UTC",
+   "min_hours": null,
+   "options_cover_letter": "off",
+   "careers_apply_url": "https://jobs.clanx.ai/o/ai-engineer-bengaluru-3/c/new",
+   "on_site": true,
+   "salary": {
+    "max": null,
+    "min": null,
+    "period": null,
+    "currency": null
+   },
+   "department": "Engineering",
+   "hybrid": false,
+   "status": "published",
+   "location": "Bengaluru, Karnātaka, India",
+   "slug": "ai-engineer-bengaluru-3"
+  },
+  {
+   "locations_question_type": "multiple_choice",
+   "experience_code": "experienced",
+   "highlight": "<p>Own architecture and technical correctness for an AI-native platform serving Fortune 500 brands, in a hands-on Principal Engineer role with no direct reports.</p><p style=\"min-height: 1.7em;\"></p><p style=\"min-height: 1.7em;\"></p>",
+   "position": 549,
+   "state_code": "KA",
+   "created_at": "2026-11-03 09:39:26 UTC",
+   "options_phone": "required",
+   "postal_code": null,
+   "guid": "semme",
+   "employment_type_code": "fulltime_permanent",
+   "translations": {
+    "en": {
+     "description": "<p><strong>Overview</strong><br>Own core system architecture as Principal Engineer at Live2.ai. A hands-on individual contributor role focused on distributed systems, tenant isolation, reliability, and correctness, working alongside the Head of Engineering with no direct reports.</p><p style=\"min-height: 1.7em;\"></p><p><strong>Company Details</strong><br><a rel=\"noopener\" target=\"_blank\" href=\"http://Live2.ai\">Live2.ai</a>",
+     "title": "Principal Engineer (NodeJS/Python) - Bengaluru",
+     "highlight": "<p>Own architecture and technical correctness for an AI-native platform serving Fortune 500 brands, in a hands-on Principal Engineer role with no direct reports.</p><p style=\"min-height: 1.7em;\"></p><p style=\"min-height: 1.7em;\"></p>",
+     "sharing_image": null,
+     "requirements": null,
+     "locations_question": "What is your preferred work location?",
+     "sharing_description": "Overview Own core system architecture as Principal Engineer at Live2.ai. A hands-on individual contributor role focused on distributed systems, tenant isolation, reliability, and correctness, working ",
+     "sharing_title": "Principal Engineer (NodeJS/Python) - Bengaluru"
+    }
+   },
+   "city": "Bengaluru",
+   "close_at": null,
+   "published_at": "2026-11-03 10:06:56 UTC",
+   "careers_url": "https://jobs.clanx.ai/o/principal-engineer-nodejspython-bengaluru",
+   "sharing_image": null,
+   "cover_image": null,
+   "locations_question": "What is your preferred work location?",
+   "country": "India",
+   "max_hours_per_week": null,
+   "min_hours_per_week": null,
+   "title": "Principal Engineer (NodeJS/Python) - Bengaluru",
+   "tags": [
+    "Live2ai"
+   ],
+   "category_code": "internet",
+   "dynamic_fields": [],
+   "options_cv": "required",
+   "state_name": "Karnātaka",
+   "country_code": "IN",
+   "location_question_visible": false,
+   "options_photo": "off",
+   "options_salutation": "off",
+   "mailbox_email": "job.semme@clanx.recruitee.com",
+   "education_code": "bachelor_degree",
+   "requirements": null,
+   "description": "<p><strong>Overview</strong><br>Own core system architecture as Principal Engineer at Live2.ai. A hands-on individual contributor role focused on distributed systems, tenant isolation, reliability, and correctness, working alongside the Head of Engineering with no direct reports.</p><p style=\"min-height: 1.7em;\"></p><p><strong>Company Details</strong><br><a rel=\"noopener\" target=\"_blank\" href=\"http://Live2.ai\">Live2.ai</a> is building an AI-native Social Content &amp; Campaign Intelligence OS for global consumer brands. It helps brands monitor, audit, analyse, and act on intelligence across social content, influencer campaigns, user-generated content, and commerce. The company works with Fortune 500 global enterprise brands.</p><p>Website: <a rel=\"noopener\" target=\"_blank\" href=\"https://live2.ai/\">https://live2.ai/</a></p><p style=\"min-height: 1.7em;\"></p><p><strong>Requirements</strong></p><ul><li><p>Around 8+ years of experience building and operating production systems, with continued responsibility after launch.</p></li><li><p>Deep hands-on experience with distributed systems, including service boundaries, queues, asynchronous processing, event-driven architectures, retries, idempotency, concurrency, consistency, and failure recovery.</p></li><li><p>Deep experience with relational data modelling and PostgreSQL, including indexing, partitioning, transactions, query optimisation, migrations, and multi-tenant data isolation.</p></li><li><p>",
+   "max_hours": null,
+   "company_name": "CLANX",
+   "locations": [
+    {
+     "id": 177215,
+     "name": "Bengaluru",
+     "state": "Karnātaka",
+     "country": "India",
+     "city": "Bengaluru",
+     "translations": {
+      "en": {
+       "name": "Bengaluru",
+       "city": "Bengaluru",
+       "postal_code": null,
+       "street": null,
+       "note": null
+      }
+     },
+     "country_code": "IN",
+     "postal_code": null,
+     "state_code": "KA",
+     "street": null,
+     "note": null
+    }
+   ],
+   "remote": false,
+   "locations_question_required": true,
+   "sharing_title": "Principal Engineer (NodeJS/Python) - Bengaluru",
+   "sharing_description": "Overview Own core system architecture as Principal Engineer at Live2.ai. A hands-on individual contributor role focused on distributed systems, tenant isolation, reliability, and correctness, working ",
+   "options_title": "off",
+   "id": 2811907,
+   "updated_at": "2026-11-03 10:07:03 UTC",
+   "min_hours": null,
+   "options_cover_letter": "off",
+   "careers_apply_url": "https://jobs.clanx.ai/o/principal-engineer-nodejspython-bengaluru/c/new",
+   "on_site": true,
+   "salary": {
+    "max": null,
+    "min": null,
+    "period": null,
+    "currency": null
+   },
+   "department": "Engineering",
+   "hybrid": false,
+   "status": "published",
+   "location": "Bengaluru, Karnātaka, India",
+   "slug": "principal-engineer-nodejspython-bengaluru"
+  }
+ ]
+}

@@ -1,0 +1,150 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* Base styles: type roles, page defaults, focus, and the few utilities the components share. Colours live in tokens.css. */
+
+/* ---- Type roles. Geist comes from the geist package via layout.tsx. ---- */
+@utility text-display {
+  font-size: 1.75rem;
+  line-height: 2.125rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+@utility text-title {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+@utility text-heading {
+  font-size: 0.9375rem;
+  line-height: 1.375rem;
+  font-weight: 600;
+}
+@utility text-body {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+}
+@utility text-small {
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  font-weight: 400;
+}
+@utility text-caption {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+@utility text-metric {
+  font-size: 1.75rem;
+  line-height: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Base: page colours, selection, scrolling ---- */
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    /* anchors and focus jumps clear the sticky header added in the app shell */
+    scroll-padding-top: 4rem;
+  }
+  body {
+    @apply bg-bg text-body text-fg antialiased;
+  }
+  ::selection {
+    /* not accent-subtle: that is nearly invisible on a light page */
+    background: color-mix(in srgb, var(--accent) 25%, transparent);
+  }
+  button,
+  a,
+  [role="button"],
+  summary {
+    touch-action: manipulation;
+  }
+  button,
+  [role="button"],
+  .chip,
+  .tab {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  /* 16 px on touch screens, so iOS doesn't zoom the page when an input is focused */
+  @media (pointer: coarse) {
+    input,
+    select,
+    textarea {
+      font-size: 16px;
+    }
+  }
+}
+
+/* Focus ring: unlayered on purpose, so no utility class (outline-none) can remove it. */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+/* Full-bleed focus targets (main after "Skip to content", the palette's input): draw the ring inside. */
+#main:focus-visible,
+[cmdk-input]:focus-visible {
+  outline-offset: -2px;
+}
+
+/* ---- Shared by the component library (src/components/ui) ---- */
+
+/* Press feedback + the hover fill for anything pressable: named properties, never `all`. */
+@utility press {
+  transition:
+    transform var(--dur-press) var(--ease-out),
+    background-color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease,
+    color var(--dur-fast) ease;
+  &:not(:disabled):not([aria-disabled="true"]):active {
+    transform: scale(var(--press-scale));
+  }
+}
+
+/* Controls that only work with JavaScript (a popover trigger) are hidden when scripting is off. */
+@media (scripting: none) {
+  [data-js-only] {
+    display: none !important;
+  }
+}
+
+/* Skeleton pulse (1.5 s, opacity 1 to 0.6) and the 600 ms spinner turn. */
+@theme inline {
+  --animate-skeleton: skeleton-pulse 1.5s ease-in-out infinite;
+  --animate-spinner: spinner-turn 600ms linear infinite;
+  @keyframes skeleton-pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.6;
+    }
+  }
+  @keyframes spinner-turn {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+
+:root {
+  --press-scale: 0.97;
+}
+
+/* Reduced motion: drop transforms, keep colour and opacity changes (they're short). */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --press-scale: 1;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

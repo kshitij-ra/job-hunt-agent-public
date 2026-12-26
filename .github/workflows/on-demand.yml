@@ -1,0 +1,88 @@
+# Runs one action on demand. Triggered by the dashboard (regenerate,
+# re-score, mark skill learned) or by hand from the Actions tab.
+# Use it in your own PRIVATE copy: the logs name jobs, and a public repo's logs are public.
+name: on-demand
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "materials | render | rescore | govt | gemini"
+        required: true
+        type: choice
+        options: [materials, render, rescore, govt, gemini]
+      ids:
+        description: "Comma-separated job ids (g_... for govt); not used by gemini"
+        required: false
+        type: string
+        default: ""
+      instructions:
+        description: "Extra instructions for materials (optional)"
+        required: false
+        type: string
+        default: ""
+      text:
+        description: "gemini only: the pasted table from Gemini Task (under 60,000 characters)"
+        required: false
+        type: string
+        default: ""
+      dry_run:
+        description: "gemini only: preview what would be added, write nothing"
+        required: false
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: pipeline   # never run alongside the daily job (both write the sheet)
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LLM_PROVIDER: ${{ vars.LLM_PROVIDER || 'claude-code' }}
+      # claude-code: your subscription; the token comes from `claude setup-token`.
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      CLAUDE_CODE_MODEL: ${{ vars.CLAUDE_CODE_MODEL }}
+      CLAUDE_CODE_EFFORT: ${{ vars.CLAUDE_CODE_EFFORT }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_MODELS: ${{ vars.GEMINI_MODELS }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
+      GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
+      GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+      GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
+      GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
+      GOOGLE_OAUTH_REFRESH_TOKEN: ${{ secrets.GOOGLE_OAUTH_REFRESH_TOKEN }}
+      GOOGLE_DRIVE_FOLDER_ID: ${{ vars.GOOGLE_DRIVE_FOLDER_ID }}
+      LLM_MIN_INTERVAL_MS: ${{ vars.LLM_MIN_INTERVAL_MS }}
+      ACTOR: dashboard
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install Claude Code
+        if: env.LLM_PROVIDER == 'claude-code' && inputs.action != 'gemini'
+        run: npm install -g @anthropic-ai/claude-code
+      - name: Run
+        env:
+          ACTION: ${{ inputs.action }}
+          IDS: ${{ inputs.ids }}
+          INSTRUCTIONS: ${{ inputs.instructions }}
+          TEXT: ${{ inputs.text }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          # Inputs are passed via env vars (never interpolated into the script).
+          case "$ACTION" in
+            materials) npm run materials -- --ids "$IDS" --instructions "$INSTRUCTIONS" ;;
+            render)    npm run materials -- --ids "$IDS" --render-only ;;
+            rescore)   npm run score -- --ids "$IDS" ;;
+            govt)      npm run govt -- --ids "$IDS" ;;
+            gemini)
+              printf '%s' "$TEXT" > "$RUNNER_TEMP/gemini.md"
+              if [ "$DRY_RUN" = "true" ]; then npm run import:gemini -- --file "$RUNNER_TEMP/gemini.md" --dry-run
+              else npm run import:gemini -- --file "$RUNNER_TEMP/gemini.md"; fi ;;
+          esac

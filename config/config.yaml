@@ -1,0 +1,353 @@
+# ---------------------------------------------------------------------------
+# Search + scoring configuration, set up for the sample candidate in profile/
+# (a Pune backend engineer with about a year of experience). Change it to match
+# your own search.
+# Edit freely; it is validated on every run (unknown keys are rejected, so a
+# typo fails loudly instead of being silently ignored).
+# Excluded companies/keywords added from the dashboard live in the sheet's
+# "exclusions" tab and are merged with the lists below at run time.
+# ---------------------------------------------------------------------------
+
+search:
+  # A job title must contain at least one of these (case-insensitive, whole words).
+  # Whole words means every spelling counts: "full stack", "fullstack" and
+  # "full-stack" are three entries. Ranking between matches happens in scoring.
+  title_keywords:
+    # Backend and general software roles
+    - backend engineer
+    - backend developer
+    - back-end
+    - back end
+    - python developer
+    - python engineer
+    - software engineer
+    - software developer
+    - software development engineer
+    - associate software engineer
+    - member of technical staff
+    - sde
+    - sde 1
+    - sde-1
+    - sde1
+    - sde i
+    - full stack
+    - fullstack
+    - full-stack
+    - product engineer
+    - application developer
+    - java developer
+    - node developer
+    - programmer
+    # AI and machine learning roles
+    - ai engineer
+    - ai developer
+    - ai/ml
+    - ai-ml
+    - ai & ml
+    - ml engineer
+    - machine learning engineer
+    - genai
+    - gen ai
+    - generative ai
+    - llm
+    - applied ai
+    - mlops
+  # Titles containing any of these are dropped (too senior, or not a job).
+  title_exclude:
+    - intern
+    - internship
+    - senior
+    - sr
+    - staff
+    - lead
+    - principal
+    - manager
+    - architect
+    - director
+    - vp
+    - head of
+    - sde 3
+    - sde iii
+  # Job locations you accept. Matched as whole words against the job's location.
+  locations:
+    - Pune
+    - Bengaluru
+    - Bangalore
+    - Hyderabad
+    - Mumbai
+    - Navi Mumbai
+    - Thane
+    - India
+  # Include remote jobs whose location mentions one of these regions.
+  remote_ok: true
+  remote_regions:
+    - India
+    - APAC
+    - Asia
+    - Anywhere
+    - Worldwide
+  # Your experience range in years. Jobs whose JD says "N+ years" with
+  # N > max_years_required are dropped before scoring (saves LLM calls).
+  max_years_required: 2
+  # Jobs asking for more than this many years are kept only if they score
+  # scoring.stretch_threshold or more.
+  comfortable_years: 1
+  # Ignore postings older than this (when the source gives a posted date).
+  max_age_days: 30
+  # Always excluded (in addition to the sheet's exclusions tab).
+  exclude_companies: []
+  # Dropped if found in the title or JD text.
+  exclude_keywords: []
+  # What keyword sources (the sources: block below) search for: every term in
+  # every query location. Each pair costs pages and minutes, so keep it short, best
+  # first: a source that runs out of time keeps what it has.
+  terms:
+    - backend engineer
+    - Python developer
+    - software engineer
+    - full stack developer
+    - AI engineer
+  query_locations:
+    - India
+    - Remote
+
+# Adzuna's own search settings; its schedule is under sources.adzuna.
+adzuna:
+  country: in
+  queries:
+    - backend engineer
+    - python developer
+    - software engineer
+  where: India
+  results_per_query: 50
+  max_days_old: 14
+
+# Keyword sources (not per company), run after the company boards. Per source:
+#   enabled, days (daily | [mon, ..., sun], in IST), monthly_cap (requests per
+#   month, counted from the runs tab), max_pages (per term x location),
+#   results_wanted (JobSpy only: jobs per term x location; default max_pages pages),
+#   delay_ms [min, max] between requests, time_budget_s (then it stops and
+#   keeps what it found). A 403/406/429 or CAPTCHA page stops a source for the
+#   day. Try one without writing anything: npm run daily -- --dry-run --only <name>
+sources:
+  # --- Public APIs and feeds ---
+  adzuna:          { enabled: true, days: daily, max_pages: 1, delay_ms: [500, 1000], time_budget_s: 120 }  # needs ADZUNA_APP_ID/KEY
+  # Remote boards keep only jobs open to Worldwide/India/APAC/Asia. The ones that are off
+  # list few such jobs.
+  himalayas:       { enabled: true, days: daily, max_pages: 2, delay_ms: [1000, 3000], time_budget_s: 120 }
+  remotive:        { enabled: false, days: daily, max_pages: 1, delay_ms: [1000, 3000], time_budget_s: 60 }
+  jobicy:          { enabled: false, days: daily, max_pages: 1, delay_ms: [1000, 3000], time_budget_s: 60 }
+  remoteok:        { enabled: false, days: daily, max_pages: 1, delay_ms: [2000, 5000], time_budget_s: 90 }
+  weworkremotely:  { enabled: false, days: daily, max_pages: 1, delay_ms: [2000, 5000], time_budget_s: 90 }
+  workingnomads:   { enabled: false, days: daily, max_pages: 1, delay_ms: [2000, 5000], time_budget_s: 60 }
+  nodesk:          { enabled: false, days: daily, max_pages: 1, delay_ms: [2000, 5000], time_budget_s: 60 }
+  jooble:          { enabled: true, days: [tue, thu, sat], monthly_cap: 140, max_pages: 1, delay_ms: [1000, 3000], time_budget_s: 120 }  # needs JOOBLE_API_KEY; one request per term (its "Remote" means the US, so only India is searched)
+  # indianapi: one request per run (limit=50, newest postings; the filters pick).
+  indianapi:       { enabled: true, days: [tue, fri], monthly_cap: 9, max_pages: 1, delay_ms: [0, 0], time_budget_s: 60 }  # needs INDIANAPI_KEY; the free plan allows 10 requests a month, so 9 leaves one spare
+
+  # --- Job sites read through their public pages: all off by default ---
+  # These read public, logged-out pages instead of an official API. Check each site's
+  # terms before you switch one on, and keep the delays and page caps low.
+  #
+  # Through JobSpy (Python; scripts/jobspy_run.py, src/lib/sources/jobspy.ts). One search per term x
+  # query location (LinkedIn and Glassdoor skip "Remote"), jobs from the last 72 hours.
+  # results_wanted = jobs asked for per search. LinkedIn and Naukri fetch one extra page per job for
+  # its description, so their requests are about results_wanted + 2 per search: keep them modest.
+  jobspy_linkedin: { enabled: false, days: daily, results_wanted: 15, delay_ms: [5000, 12000], time_budget_s: 360 }
+  jobspy_indeed:   { enabled: false, days: daily, results_wanted: 30, delay_ms: [3000, 8000], time_budget_s: 300 }
+  jobspy_naukri:   { enabled: false, days: daily, results_wanted: 15, delay_ms: [3000, 8000], time_budget_s: 360 }
+  # These two didn't work from GitHub Actions: Glassdoor answered 403, Google Jobs returned no job data.
+  jobspy_glassdoor: { enabled: false, days: [tue, fri], results_wanted: 15, delay_ms: [3000, 8000], time_budget_s: 300 }
+  jobspy_google:   { enabled: false, days: [mon, thu], results_wanted: 15, delay_ms: [3000, 8000], time_budget_s: 300 }
+  # Custom scrapers (src/lib/sources/scrapers.ts), read from the site's own JSON where it has it.
+  # max_pages = pages per term (or per category page where noted).
+  instahyre:       { enabled: false, days: daily, max_pages: 4, delay_ms: [2000, 5000], time_budget_s: 180 }  # JSON API, 35 a page, per skill from search.terms
+  cutshort:        { enabled: false, days: [tue, thu, sat], max_pages: 1, delay_ms: [3000, 6000], time_budget_s: 120 }  # 4 hub pages, ~1.3 MB each
+  foundit:         { enabled: false, days: daily, max_pages: 3, delay_ms: [2000, 5000], time_budget_s: 150 }  # JSON API, 15 a page; browser UA
+  internshala:     { enabled: false, days: daily, max_pages: 1, delay_ms: [2000, 5000], time_budget_s: 120 }  # 2 category pages (jobs, not internships)
+  yc:              { enabled: false, days: [tue, fri], max_pages: 1, delay_ms: [2000, 5000], time_budget_s: 60 }  # 2 pages: India, Remote
+  arcdev:          { enabled: false, days: [tue, fri], max_pages: 1, delay_ms: [2000, 5000], time_budget_s: 120 }  # 5 category pages
+  builtin:         { enabled: false, days: [tue, fri], max_pages: 1, delay_ms: [2000, 5000], time_budget_s: 120 }  # India search, 25 a page
+  wellfound:       { enabled: false, days: [tue, fri], max_pages: 1, delay_ms: [3000, 8000], time_budget_s: 120 }  # 4 role pages for India
+
+scoring:
+  # Claude Code model for scoring only; materials keep CLAUDE_CODE_MODEL. The
+  # thresholds below are set for Sonnet. Haiku is cheaper but scores about 6 points
+  # lower, so lower them by 6 if you switch.
+  model: sonnet
+  effort: low
+  # Jobs at/above this final score get tailored materials.
+  apply_threshold: 75
+  # Jobs at/above this are auto-shortlisted.
+  shortlist_threshold: 60
+  # The bar for jobs asking for more than search.comfortable_years: a strict one,
+  # so only a strong match gets through.
+  stretch_threshold: 67
+  # Cap on LLM scoring calls per run (~17 s each, four at a time). Unscored jobs
+  # wait for the next run, best pre-rank first.
+  max_llm_jobs_per_run: 100
+  # Jobs with a lexical pre-rank below this are never sent to the LLM.
+  min_prerank: 0.05
+  # Dimension weights. MUST match the table in rubric.md (a test enforces it).
+  weights:
+    skills: 0.35
+    experience: 0.25
+    role_fit: 0.20
+    location_comp: 0.10
+    growth: 0.10
+  rubric_version: "1.1"
+
+preferences:
+  # Used for salary/location fit (CTC in lakhs per annum). Jobs that pay less than
+  # min_ctc_lpa stay in the list, flagged as below your minimum.
+  min_ctc_lpa: 11
+  expected_ctc_lpa: 12
+  # Accepted work modes.
+  work_modes: [remote, hybrid, onsite]
+  # Preferred cities for onsite/hybrid, best first.
+  onsite_cities: [Pune]
+  # Also fine, one step below the list above.
+  open_to_relocation: [Bengaluru, Hyderabad, Mumbai]
+  # false: onsite jobs in any other city are ruled out. true: they are acceptable,
+  # just ranked last (it lowers location_comp, never eligibility).
+  other_cities_ok: false
+
+materials:
+  # Tailored resume + cover letter + screening answers for jobs at/above
+  # scoring.apply_threshold, at most this many per run (each takes ~5 LLM calls).
+  # 0 = off; the dashboard's buttons still make them for the jobs you choose.
+  max_per_run: 5
+  # Detailed learning plans (steps, resources, mini-project, interview
+  # questions; one Claude call each) for prep_first jobs' skills, at most this
+  # many new skills per run. 0 = off: prep_first jobs still get a short "Prep
+  # plan" doc listing the skills (no Claude call).
+  max_learning_plans_per_run: 3
+  # 1 page is the norm in India for < 3 years of experience; 2 for more.
+  max_pages: 1
+  # classic (sans-serif, rules) | campus (serif, grey section bars; the look of a
+  # typical Indian campus-placement resume) | hybrid (HTML printed by Edge or
+  # Chrome; see templates/resume-hybrid). All are single-column and ATS-safe.
+  # classic and campus need no browser.
+  template: hybrid
+  # Accent colour for the hybrid template: navy | blue | teal | emerald |
+  # crimson | rust | charcoal | violet.
+  accent: navy
+
+follow_up:
+  days: 7
+  max_follow_ups: 2
+
+apply:
+  # Warn in the dashboard when more than this many applications are active at one company.
+  max_active_per_company: 2
+
+ctc:
+  # Annual CTC in lakhs, shown in the dashboard (never used for scoring or in
+  # materials). Posted salaries are read by code. Shortlisted jobs at or above
+  # scoring.apply_threshold without one get a web lookup (one Claude call with
+  # WebSearch/WebFetch), cached in the ctc tab. The "below target" flag
+  # uses preferences.min_ctc_lpa.
+  enabled: true
+  max_lookups_per_run: 5
+  cache_days: 90
+  # Fixed rate for salaries posted in USD; converted figures are labelled.
+  usd_inr: 88
+
+dashboard:
+  # Time zone for the dates and times the dashboard shows (an IANA name, e.g.
+  # Asia/Kolkata or Europe/London). Display only: the pipeline keeps UTC dates.
+  timezone: Asia/Kolkata
+
+govt:
+  # Government jobs, tracked in their own Sheet tab (govt_jobs). The flow and
+  # its limits are described in docs/govt-jobs.md.
+  enabled: true
+  # Listing sources give titles + links only; eligibility is always read from
+  # the OFFICIAL notification linked from the listing.
+  sources:
+    official: true          # the pages in config/govt-sources.yaml
+    # FreeJobAlert as an INDEX only, off by default: check the site's terms before
+    # you switch it on. The pages below are read, new rows pre-filtered (expired,
+    # results/admit cards, 10th/ITI/diploma-only), and each new row's detail page
+    # is opened only for its OFFICIAL links; the notice is then read from the
+    # official site. FreeJobAlert's own text is never used. Browser User-Agent (its
+    # Cloudflare front challenges ours); a block skips it for the day.
+    freejobalert: false
+  # FreeJobAlert list pages: central government jobs (every row). The state jobs
+  # page can be added with a `states` list; the parser supports one state so far:
+  #   - url: https://www.freejobalert.com/state-government-jobs/
+  #     states: [jammu_and_kashmir]
+  freejobalert_pages:
+    - url: https://www.freejobalert.com/government-jobs/
+  # A listing headline must contain one of these (whole words, case-insensitive).
+  # strong_keywords rank first when picking which notices to read.
+  strong_keywords:
+    - software
+    - computer
+    - information technology
+    - it officer
+    - programmer
+    - developer
+    - cyber security
+    - soc analyst
+    - data analyst
+    - data scientist
+    - probationary engineer
+    - graduate engineer trainee
+    - scientist b
+    - scientist/engineer
+    - combined graduate level
+    - cgl
+    - specialist officer
+  title_keywords:
+    - engineer
+    - scientist
+    - scientific officer
+    - technical officer
+    - technical assistant
+    - project associate
+    - project engineer
+    - management trainee
+    - probationary officer
+    - system
+    - network
+    - electronics
+    - data
+  # Headlines containing any of these are skipped.
+  title_exclude:
+    - professor
+    - faculty
+    - teacher
+    - lecturer
+    - nurse
+    - nursing
+    - medical officer
+    - doctor
+    - physiotherapist
+    - pharmacist
+    - constable
+    - driver
+    - civil
+    - mechanical
+    - electrical
+    - chemical
+    - postdoctoral
+    - post doctoral
+    - junior resident
+    - senior resident
+    - apprentice
+    - result
+    - admit card
+    - answer key
+    - syllabus
+  # Listing/detail pages opened per run (official listings, FreeJobAlert detail
+  # pages; FreeJobAlert ones 2-4 s apart).
+  max_listings_per_run: 40
+  # Official notices read by the LLM per run (one call each).
+  max_checks_per_run: 15
+  # Give up re-trying an unreachable official notice after this many runs.
+  max_doc_attempts: 3
+  # Auto-shortlist notices you're eligible for (yes) with relevance at least this.
+  shortlist_min_relevance: 60
+  # Application kits (Google Docs) generated per run for shortlisted notices.
+  kits_per_run: 5

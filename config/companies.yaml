@@ -1,0 +1,125 @@
+# ---------------------------------------------------------------------------
+# Companies to scan through their public job-board APIs (no scraping).
+#
+#   ats: greenhouse | lever | ashby | workable | smartrecruiters | recruitee | breezy | careers_page
+#   token: the board id in the company's job-board URL, e.g.
+#     boards.greenhouse.io/<token>   jobs.lever.co/<token>   jobs.ashbyhq.com/<token>
+#     apply.workable.com/<token>   jobs.smartrecruiters.com/<Token> (case matters)
+#     <token>.recruitee.com   <token>.breezy.hr
+#   careers_url: (careers_page only) a careers page that embeds schema.org
+#     JobPosting JSON-LD. Pages that disallow bots in robots.txt are skipped.
+#
+# Don't know a company's token? Run:  npm run companies:resolve -- "Company Name"
+# It tries the name on all seven ATS APIs and prints the line to paste here.
+#
+# The list below is an example: boards with roles in India or remote. Replace it
+# with the companies you care about.
+# ---------------------------------------------------------------------------
+
+companies:
+  # India-headquartered
+  - { name: Groww, ats: greenhouse, token: groww }
+  - { name: Paytm, ats: lever, token: paytm }
+  - { name: CRED, ats: lever, token: cred }
+  - { name: Zeta, ats: lever, token: zeta }
+  - { name: Sarvam AI, ats: ashby, token: sarvam }
+  - { name: Druva, ats: greenhouse, token: druva }
+  - { name: PubMatic, ats: greenhouse, token: pubmatic }
+  - { name: Mindtickle, ats: lever, token: mindtickle }
+  - { name: slice, ats: greenhouse, token: slice }
+  - { name: InMobi, ats: greenhouse, token: inmobi }
+  - { name: Atlan, ats: ashby, token: atlan }
+  - { name: HackerRank, ats: greenhouse, token: hackerrank }
+  - { name: HighRadius, ats: greenhouse, token: highradius }
+  # Global companies with India offices or remote-India roles
+  - { name: Stripe, ats: greenhouse, token: stripe }
+  - { name: Databricks, ats: greenhouse, token: databricks }
+  - { name: MongoDB, ats: greenhouse, token: mongodb }
+  - { name: Twilio, ats: greenhouse, token: twilio }
+  - { name: Okta, ats: greenhouse, token: okta }
+  - { name: GitLab, ats: greenhouse, token: gitlab }
+  - { name: Coinbase, ats: greenhouse, token: coinbase }
+  - { name: Zscaler, ats: greenhouse, token: zscaler }
+  - { name: Samsara, ats: greenhouse, token: samsara }
+  - { name: Rubrik, ats: greenhouse, token: rubrik }
+  - { name: project44, ats: greenhouse, token: project44 }
+  - { name: Grafana Labs, ats: greenhouse, token: grafanalabs }
+
+  # AI, developer-tool and SaaS companies
+  - { name: Observe.AI, ats: greenhouse, token: observeai }
+  - { name: Ema, ats: ashby, token: ema }
+  - { name: Composio, ats: ashby, token: composio }
+  - { name: Meesho, ats: lever, token: meesho }
+  - { name: Palantir, ats: lever, token: palantir }
+  - { name: SpotDraft, ats: ashby, token: spotdraft }
+  - { name: Giga ML, ats: ashby, token: gigaml }
+  - { name: Smallest, ats: ashby, token: smallest }
+  - { name: TrueFoundry, ats: greenhouse, token: truefoundry }
+  - { name: Bolna, ats: ashby, token: bolna }
+  - { name: Anthropic, ats: greenhouse, token: anthropic }
+  - { name: OpenAI, ats: ashby, token: openai }
+  - { name: LangChain, ats: ashby, token: langchain }
+  - { name: Pinecone, ats: ashby, token: pinecone }
+  - { name: Replit, ats: ashby, token: replit }
+  - { name: Vercel, ats: greenhouse, token: vercel }
+  - { name: Supabase, ats: ashby, token: supabase }
+  - { name: Sierra, ats: ashby, token: sierra }
+  - { name: Decagon, ats: ashby, token: decagon }
+  - { name: Harvey, ats: ashby, token: harvey }
+  - { name: Workato, ats: greenhouse, token: workato }
+  - { name: UiPath, ats: ashby, token: uipath }
+  - { name: Celonis, ats: greenhouse, token: celonis }
+  - { name: Turing, ats: greenhouse, token: turing }
+  - { name: Lattice, ats: greenhouse, token: lattice }
+  - { name: Beamery, ats: ashby, token: beamery }
+  - { name: Commure, ats: ashby, token: Commure }
+  - { name: Paradox, ats: ashby, token: paradox }
+  - { name: Sigmoid, ats: greenhouse, token: sigmoid }
+  - { name: Tekion, ats: ashby, token: tekion }
+  - { name: Commvault, ats: greenhouse, token: commvault }
+  - { name: Notion, ats: ashby, token: notion }
+  - { name: Airtable, ats: greenhouse, token: airtable }
+  - { name: Intercom, ats: greenhouse, token: intercom }
+  - { name: Ramp, ats: ashby, token: ramp }
+  - { name: Scale AI, ats: greenhouse, token: scaleai }
+  - { name: Baseten, ats: ashby, token: baseten }
+  - { name: Together AI, ats: greenhouse, token: togetherai }
+  - { name: Fireworks AI, ats: ashby, token: fireworks }
+  - { name: ElevenLabs, ats: ashby, token: elevenlabs }
+  - { name: Synthesia, ats: ashby, token: synthesia }
+  - { name: Cresta, ats: greenhouse, token: cresta }
+  - { name: Tines, ats: greenhouse, token: tines }
+  - { name: Rasa, ats: ashby, token: rasa }
+  - { name: Retell AI, ats: ashby, token: retell-ai }
+  - { name: Speechify, ats: greenhouse, token: speechify }
+
+  # Workable: one request per board, full descriptions
+  - { name: Weekday AI, ats: workable, token: weekday-1 }
+  - { name: NowVertical, ats: workable, token: nowverticalgroup }
+  - { name: AION, ats: workable, token: aion }
+  - { name: Hugging Face, ats: workable, token: huggingface }
+  - { name: Intuition Machines, ats: workable, token: imachines }
+  - { name: Accellor, ats: workable, token: accellor }
+  - { name: Keywords Studios, ats: workable, token: keywords-intl1 }
+  # SmartRecruiters (case-sensitive ids): list pages + a detail request per India/remote posting
+  - { name: Freshworks, ats: smartrecruiters, token: Freshworks }
+  - { name: ixigo, ats: smartrecruiters, token: ixigo }
+  - { name: Blend360, ats: smartrecruiters, token: Blend360 }
+  - { name: IFS, ats: smartrecruiters, token: IFS1 }
+  - { name: LinkedIn, ats: smartrecruiters, token: LinkedIn3 }
+  - { name: T-Systems India, ats: smartrecruiters, token: T-SystemsICTIndiaPvtLtd1 }
+  - { name: Experian, ats: smartrecruiters, token: Experian }
+  - { name: ServiceNow, ats: smartrecruiters, token: ServiceNow }
+  - { name: AnalyzeData, ats: smartrecruiters, token: AnalyzeData }
+  # Recruitee: one request per board, full descriptions
+  - { name: ClanX, ats: recruitee, token: clanx }
+  - { name: Toku, ats: recruitee, token: tokultd }
+  - { name: DeepHealth, ats: recruitee, token: deephealth }
+  - { name: Metyis, ats: recruitee, token: metyisag }
+  - { name: Gain, ats: recruitee, token: gain }
+  # Breezy: list + one page per India/anywhere posting
+  - { name: Uvation, ats: breezy, token: uvation }
+  - { name: Aidaptive, ats: breezy, token: jarvis-ml }
+  - { name: Accrete AI, ats: breezy, token: accrete-ai }
+  - { name: Vagaro, ats: breezy, token: vagaro }
+  - { name: Rootstock Software, ats: breezy, token: rootstock-software }

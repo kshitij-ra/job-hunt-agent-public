@@ -1,0 +1,6 @@
+# Local data and outputs never go to Vercel: they are personal, and anything
+# uploaded can be traced into every function bundle (Functions Storage).
+.cache/
+out/
+.env*
+!.env.example

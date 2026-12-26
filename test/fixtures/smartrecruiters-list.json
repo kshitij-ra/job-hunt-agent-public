@@ -1,0 +1,166 @@
+{
+ "offset": 0,
+ "limit": 100,
+ "totalFound": 123,
+ "content": [
+  {
+   "id": "744000159090559",
+   "name": "Senior Account Management (EX) - Top Tier NA ",
+   "uuid": "a32ac5bb-7cae-4345-a393-4064e240761d",
+   "jobAdId": "78f56d07-498f-426e-9c33-ac4c1fe27e02",
+   "defaultJobAd": true,
+   "refNumber": "P102801_1",
+   "company": {
+    "identifier": "Freshworks",
+    "name": "Freshworks"
+   },
+   "releasedDate": "2026-11-02T09:51:27.916Z",
+   "location": {
+    "city": "Chennai",
+    "country": "in",
+    "remote": false,
+    "hybrid": false,
+    "fullLocation": "Chennai, , India"
+   },
+   "industry": {
+    "id": "it_and_services",
+    "label": "Information Technology And Services"
+   },
+   "department": {},
+   "function": {
+    "id": "other",
+    "label": "Other"
+   },
+   "typeOfEmployment": {
+    "id": "permanent",
+    "label": "Full-time"
+   },
+   "experienceLevel": {
+    "id": "associate",
+    "label": "Associate"
+   },
+   "customField": [
+    {
+     "fieldId": "618bba30fa9dfa25d877c58b",
+     "fieldLabel": "Brands",
+     "valueId": "default",
+     "valueLabel": "Freshworks"
+    }
+   ],
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/Freshworks/postings/744000159090559",
+   "language": {
+    "code": "en",
+    "label": "English",
+    "labelNative": "English (US)"
+   }
+  },
+  {
+   "id": "744000159089985",
+   "name": "Senior Account Executive - Inside Sales",
+   "uuid": "7fded238-775f-4ddf-a05a-47b59ee34516",
+   "jobAdId": "4eb3542b-4f07-409d-9ede-72556a34d432",
+   "defaultJobAd": true,
+   "refNumber": "P-1007317_2",
+   "company": {
+    "identifier": "Freshworks",
+    "name": "Freshworks"
+   },
+   "releasedDate": "2026-11-02T09:51:23.080Z",
+   "location": {
+    "city": "Chennai",
+    "country": "in",
+    "remote": false,
+    "hybrid": false,
+    "fullLocation": "Chennai, , India"
+   },
+   "industry": {
+    "id": "it_and_services",
+    "label": "Information Technology And Services"
+   },
+   "department": {},
+   "function": {
+    "id": "other",
+    "label": "Other"
+   },
+   "typeOfEmployment": {
+    "id": "permanent",
+    "label": "Full-time"
+   },
+   "experienceLevel": {
+    "id": "associate",
+    "label": "Associate"
+   },
+   "customField": [
+    {
+     "fieldId": "618bba30fa9dfa25d877c58b",
+     "fieldLabel": "Brands",
+     "valueId": "default",
+     "valueLabel": "Freshworks"
+    }
+   ],
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/Freshworks/postings/744000159089985",
+   "language": {
+    "code": "en",
+    "label": "English",
+    "labelNative": "English (US)"
+   }
+  },
+  {
+   "id": "744000159731750",
+   "name": "Vice President & Deputy General Counsel, Corporate",
+   "uuid": "5e5e05d0-e7ca-4ba8-ad81-c5b98f2b895d",
+   "jobAdId": "7348491f-84d3-40e6-b884-0e06e45314c4",
+   "defaultJobAd": true,
+   "refNumber": "P101530_1",
+   "company": {
+    "identifier": "Freshworks",
+    "name": "Freshworks"
+   },
+   "releasedDate": "2026-11-04T21:51:59.802Z",
+   "location": {
+    "city": "San Mateo",
+    "region": "CA",
+    "country": "us",
+    "postalCode": "94403",
+    "remote": false,
+    "hybrid": true,
+    "hybridDescription": "Tu-Th On-site (M/F WFH)",
+    "fullLocation": "San Mateo, CA, United States"
+   },
+   "industry": {
+    "id": "it_and_services",
+    "label": "Information Technology And Services"
+   },
+   "department": {},
+   "function": {
+    "id": "other",
+    "label": "Other"
+   },
+   "typeOfEmployment": {
+    "id": "permanent",
+    "label": "Full-time"
+   },
+   "experienceLevel": {
+    "id": "executive",
+    "label": "Executive"
+   },
+   "customField": [
+    {
+     "fieldId": "618bba30fa9dfa25d877c58b",
+     "fieldLabel": "Brands",
+     "valueId": "default",
+     "valueLabel": "Freshworks"
+    }
+   ],
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/Freshworks/postings/744000159731750",
+   "language": {
+    "code": "en",
+    "label": "English",
+    "labelNative": "English (US)"
+   }
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+# JobSpy for the jobspy_* sources (scripts/jobspy_run.py). Pinned: a new release can change its output.
+python-jobspy==1.4.1

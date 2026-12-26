@@ -1,0 +1,46 @@
+# ---------------------------------------------------------------------------
+# Official recruitment pages to watch for government jobs (npm run govt).
+#
+# Each page is fetched once per run with this project's own User-Agent, only
+# if its robots.txt allows it. Links that look like recruitment notices become
+# rows in the govt_jobs tab, and the linked notice is read for eligibility.
+#
+# The seed list below was checked from a cloud server; these
+# pages answered and list notices as links. Many others don't work from
+# GitHub's servers — see the bottom of this file and docs/govt-jobs.md.
+#
+#   name:  organization (shown in the Sheet)
+#   url:   its careers / recruitment page
+#   level: central | state | psu | bank | defence | research | university | local | other
+# ---------------------------------------------------------------------------
+sources:
+  - { name: ISRO, url: "https://www.isro.gov.in/Careers.html", level: research }
+  - { name: C-DAC, url: "https://www.cdac.in/index.aspx?id=current_jobs", level: research }
+  - { name: SBI, url: "https://sbi.co.in/web/careers/current-openings", level: bank }
+  # Checked from a home connection in India (robots.txt allows them and
+  # notices parse as links).
+  - { name: BARC, url: "https://www.barc.gov.in/careers/", level: research }
+  - { name: C-DOT, url: "https://www.cdot.in/cdotweb/web/careers.php", level: research }
+  - { name: BHEL, url: "https://careers.bhel.in/index.jsp", level: psu }
+  - { name: RailTel, url: "https://www.railtel.in/careers.html", level: psu }
+  - { name: IIT Delhi, url: "https://home.iitd.ac.in/jobs-iitd/index.php", level: university }
+  - { name: SIDBI, url: "https://www.sidbi.in/en/careers", level: bank }
+  - { name: Punjab National Bank, url: "https://www.pnbindia.in/Recruitments.aspx", level: bank }
+  - { name: Canara Bank, url: "https://canarabank.com/pages/Recruitment", level: bank }
+
+# Checked but NOT usable from a cloud server. Add them back if you
+# run `npm run govt` from a computer in India, or let Gemini Task cover them:
+#   UPSC   https://upsc.gov.in/recruitment/recruitment-advertisement   (HTTP 503 from the cloud)
+#   BEL    https://bel-india.in/job-notifications/                     (HTTP 503 from the cloud)
+#   DRDO   https://www.drdo.gov.in/drdo/careers                        (HTTP 503 from the cloud)
+#   NIELIT https://www.nielit.gov.in/content/recruitment               (HTTP 503 from the cloud)
+#   NIC    https://www.nic.in/careers/                                 (HTTP 403)
+#   SSC, RBI, MPSC: pages are built by JavaScript; notices aren't plain links
+#   ECIL   https://www.ecil.co.in/jobs.html                            (robots.txt disallows; don't add)
+#
+# Re-checked from a home connection in India:
+#   Connection fails (likely TLS or blocking): UPSC, BEL, DRDO, NIELIT, IBPS,
+#     NTPC, IDBI Bank
+#   robots.txt disallows (don't add): POWERGRID, Bank of Baroda
+#   No notice links found: HAL, BSNL, NABARD.  Moved/404: IOCL, CRIS, URSC
+#   Leave these to Gemini Task (prompts/gemini-task-govt.md).

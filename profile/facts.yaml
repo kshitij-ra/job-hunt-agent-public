@@ -1,0 +1,53 @@
+# ---------------------------------------------------------------------------
+# SAMPLE DATA — a fictional 2025 CSE graduate with ~1 year of full-time
+# experience. Replace everything with your real details.
+#
+# LOCKED, VERIFIABLE FACTS. Background verification checks these, so they are
+# never rewritten by the AI. Resume templates read them straight from this
+# file. Fill in exactly as they appear on your offer/relieving letters and
+# degree certificates.
+#
+# Dates are month ranges: YYYY-MM. Use "present" for a current role.
+# type: full_time | internship | contract | part_time
+#   (years of experience are computed from full_time + contract roles only)
+# ---------------------------------------------------------------------------
+
+name: Aarav Kulkarni
+contact:
+  email: aarav.kulkarni.sample@example.com
+  phone: "+91-98765-43210"
+  location: Pune, Maharashtra, India
+  linkedin: https://www.linkedin.com/in/aarav-kulkarni-sample
+  github: https://github.com/aarav-kulkarni-sample
+  portfolio: ""
+
+employment:
+  # Most recent first. `id` is a short slug used by experience-bank.md entries.
+  - id: finlytics
+    employer: Finlytics Solutions Pvt Ltd
+    title: Software Engineer
+    type: full_time
+    location: Pune, India
+    start: 2025-09
+    end: present
+  - id: cloudnest
+    employer: CloudNest Labs
+    title: Software Engineering Intern
+    type: internship
+    location: Pune, India (hybrid)
+    start: 2025-01
+    end: 2025-06
+
+education:
+  - degree: B.Tech, Computer Science and Engineering
+    institution: Example Institute of Technology
+    location: Pune, India
+    start: 2021-08
+    end: 2025-06
+    grade: "8.6 CGPA"
+
+certifications:
+  - name: AWS Certified Cloud Practitioner
+    issuer: Amazon Web Services
+    date: 2025-03
+    credential_id: ""
